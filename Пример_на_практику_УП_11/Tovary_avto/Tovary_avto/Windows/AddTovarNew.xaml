@@ -1,0 +1,93 @@
+﻿<Window x:Class="Tovary_avto.AddTovarNew"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Tovary_avto"
+        mc:Ignorable="d"
+        Title="AddTovarNew" Height="600" Width="500">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="50*"></ColumnDefinition>
+            <ColumnDefinition Width="0.1*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition ></RowDefinition>
+            <RowDefinition ></RowDefinition>
+            <RowDefinition ></RowDefinition>
+            <RowDefinition ></RowDefinition>
+            <RowDefinition ></RowDefinition>
+            <RowDefinition ></RowDefinition>
+            <RowDefinition ></RowDefinition>
+            <RowDefinition ></RowDefinition>
+            <RowDefinition ></RowDefinition>
+            <RowDefinition ></RowDefinition>
+            <RowDefinition ></RowDefinition>
+            <RowDefinition ></RowDefinition>
+          
+            
+        </Grid.RowDefinitions>
+
+        <StackPanel  Orientation="Horizontal" >
+            <Label Width="130" Height="30">Артикул</Label>
+            <TextBox x:Name="Artic" Text="{Binding ProductArticle}" Height="30" Width="350"></TextBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" >
+            <Label Width="130" Height="30">Наименование</Label>
+            <ComboBox x:Name="CmbNameTov" SelectedItem="{Binding ProductName}" DisplayMemberPath="ProductName1" Height="30" Width="350"></ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" >
+            <Label Width="130" Height="30">Цена</Label>
+            <TextBox x:Name="CostTov" Text="{Binding ProductCost}" Height="30" Width="350"></TextBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" >
+            <Label Width="130" Height="30">Изображение</Label>
+            <TextBox x:Name="Image"  Height="30" Width="350"></TextBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" >
+            <Label Width="130" Height="30">Единица измерения</Label>
+            <TextBox x:Name="EdIzm" Text="{Binding ProductUnit.ProductUnitName}" Height="30" Width="350"></TextBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" >
+            <Label Width="130" Height="30">Количество на складе</Label>
+            <TextBox x:Name="KolTov" Text="{Binding ProductQuantityInStock}" Height="30" Width="350"></TextBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal" >
+            <Label Width="130" Height="30">Категория товара</Label>
+            <ComboBox x:Name="KatTov" SelectedItem="{Binding ProductCategory}" IsEditable="True" IsReadOnly="True" DisplayMemberPath="ProductCategoryName"  Height="30" Width="350" SelectionChanged="KatTov_SelectionChanged"></ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="7" Orientation="Horizontal" >
+            <Label Width="130" Height="30">Поставщик</Label>
+            <ComboBox x:Name="PostTov" SelectedItem="{Binding ProductSupplier}"  Height="30" Width="350"></ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="8" Orientation="Horizontal" >
+            <Label Width="130" Height="30">Производитель</Label>
+            <ComboBox x:Name="CmbProizvod" SelectedItem="{Binding ProductManufacturer}" DisplayMemberPath="ProductManufacturerName" Height="30" Width="350"></ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="9" Orientation="Horizontal" >
+            <Label Width="130" Height="30">Действующая скидка</Label>
+            <TextBox x:Name="Действующая_скидка" Text="{Binding ProductQuantityInStock}" Height="30" Width="350"></TextBox>
+        </StackPanel>
+        <StackPanel Grid.Row="10" Orientation="Horizontal" >
+            <Label Width="130" Height="30">Описание</Label>
+            <TextBox x:Name="DiscrPr" Text="{Binding ProductDescription}" Height="30" Width="350"></TextBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="11"   >
+            <Button x:Name="SaveTov" Height="30" Width="150" Content="Сохранить" Click="SaveTov_Click"></Button>
+        </StackPanel>
+
+        
+
+    </Grid>
+</Window>

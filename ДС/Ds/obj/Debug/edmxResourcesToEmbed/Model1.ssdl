@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище DSModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="Воспитатель">
+    <Key>
+      <PropertyRef Name="ИДВоспитетеля" />
+    </Key>
+    <Property Name="ИДВоспитетеля" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ФИО" Type="varchar" MaxLength="250" Nullable="false" />
+    <Property Name="Телефон" Type="varchar" MaxLength="250" Nullable="false" />
+    <Property Name="ИдКатегорииВос" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Группа">
+    <Key>
+      <PropertyRef Name="ИДГруппа" />
+    </Key>
+    <Property Name="ИДГруппа" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="НаименованиеГрупппы" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="ИдВоспит" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Категория">
+    <Key>
+      <PropertyRef Name="ИДКатегорииВос" />
+    </Key>
+    <Property Name="ИДКатегорииВос" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="НаименованиеКатВосп" Type="varchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="КатегорияРод">
+    <Key>
+      <PropertyRef Name="ИдКатегории" />
+    </Key>
+    <Property Name="ИдКатегории" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="НаименованиеКатегории" Type="varchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Ребенок">
+    <Key>
+      <PropertyRef Name="ИДРебенка" />
+    </Key>
+    <Property Name="ИДРебенка" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ФИО" Type="varchar" MaxLength="250" Nullable="false" />
+    <Property Name="ИДГруппы" Type="int" Nullable="false" />
+    <Property Name="ДатаРождения" Type="date" Nullable="false" />
+    <Property Name="Адрес" Type="varchar" MaxLength="250" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Родитель">
+    <Key>
+      <PropertyRef Name="ИДРодитель" />
+    </Key>
+    <Property Name="ИДРодитель" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ФИО" Type="varchar" MaxLength="250" Nullable="false" />
+    <Property Name="Телефон" Type="varchar" MaxLength="250" Nullable="false" />
+    <Property Name="МетоРаботы" Type="varchar" MaxLength="250" />
+    <Property Name="ИдКатегории" Type="int" Nullable="false" />
+    <Property Name="ИдРебенка" Type="int" Nullable="false" />
+  </EntityType>
+  <Association Name="FK_Воспитатель_Категория">
+    <End Role="Категория" Type="Self.Категория" Multiplicity="1" />
+    <End Role="Воспитатель" Type="Self.Воспитатель" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Категория">
+        <PropertyRef Name="ИДКатегорииВос" />
+      </Principal>
+      <Dependent Role="Воспитатель">
+        <PropertyRef Name="ИдКатегорииВос" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Группа_Воспитатель">
+    <End Role="Воспитатель" Type="Self.Воспитатель" Multiplicity="1" />
+    <End Role="Группа" Type="Self.Группа" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Воспитатель">
+        <PropertyRef Name="ИДВоспитетеля" />
+      </Principal>
+      <Dependent Role="Группа">
+        <PropertyRef Name="ИдВоспит" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Ребенок_Группа">
+    <End Role="Группа" Type="Self.Группа" Multiplicity="1" />
+    <End Role="Ребенок" Type="Self.Ребенок" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Группа">
+        <PropertyRef Name="ИДГруппа" />
+      </Principal>
+      <Dependent Role="Ребенок">
+        <PropertyRef Name="ИДГруппы" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Родитель_КатегорияРод">
+    <End Role="КатегорияРод" Type="Self.КатегорияРод" Multiplicity="1" />
+    <End Role="Родитель" Type="Self.Родитель" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="КатегорияРод">
+        <PropertyRef Name="ИдКатегории" />
+      </Principal>
+      <Dependent Role="Родитель">
+        <PropertyRef Name="ИдКатегории" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Родитель_Ребенок">
+    <End Role="Ребенок" Type="Self.Ребенок" Multiplicity="1" />
+    <End Role="Родитель" Type="Self.Родитель" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Ребенок">
+        <PropertyRef Name="ИДРебенка" />
+      </Principal>
+      <Dependent Role="Родитель">
+        <PropertyRef Name="ИдРебенка" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище DSModelContainer">
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Воспитатель" EntityType="Self.Воспитатель" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Группа" EntityType="Self.Группа" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Категория" EntityType="Self.Категория" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="КатегорияРод" EntityType="Self.КатегорияРод" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Ребенок" EntityType="Self.Ребенок" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Родитель" EntityType="Self.Родитель" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Воспитатель_Категория" Association="Self.FK_Воспитатель_Категория">
+      <End Role="Категория" EntitySet="Категория" />
+      <End Role="Воспитатель" EntitySet="Воспитатель" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Группа_Воспитатель" Association="Self.FK_Группа_Воспитатель">
+      <End Role="Воспитатель" EntitySet="Воспитатель" />
+      <End Role="Группа" EntitySet="Группа" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Ребенок_Группа" Association="Self.FK_Ребенок_Группа">
+      <End Role="Группа" EntitySet="Группа" />
+      <End Role="Ребенок" EntitySet="Ребенок" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Родитель_КатегорияРод" Association="Self.FK_Родитель_КатегорияРод">
+      <End Role="КатегорияРод" EntitySet="КатегорияРод" />
+      <End Role="Родитель" EntitySet="Родитель" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Родитель_Ребенок" Association="Self.FK_Родитель_Ребенок">
+      <End Role="Ребенок" EntitySet="Ребенок" />
+      <End Role="Родитель" EntitySet="Родитель" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

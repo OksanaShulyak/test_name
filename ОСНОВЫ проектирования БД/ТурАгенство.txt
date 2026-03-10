@@ -1,0 +1,46 @@
+create database turagenstvo_aleshenko_vasilenko
+use turagenstvo_
+create table klient
+(id_klienta int primary key,
+familia varchar(50) not null,
+imya varchar(50) not null,
+otchestvo varchar(50),
+data_rozhdenia date not null)
+create table pasport_klienta
+(id_pasport_klienta int primary key,
+id_klienta int not null foreign key references klient (id_klienta),
+seria int not null,
+nomer int not null,
+data_vydachi date not null)
+create table poezdki
+(id_poezdki int primary key,
+nomer_dogovora int not null,
+id_klienta int not null foreign key references klient (id_klienta),
+tsena_poezdki real not null)
+create table stoimost_poezdki
+(id_stoimost_poezdki int primary key,
+id_poezdki int not null foreign key references poezdki (id_poezdki),
+nalog_poezdki real)
+create table tsel_poezdki
+(id_tsel_poezdki int primary key,
+naimenovanie_tseli varchar(50))
+create table strana_naznachenia
+(id_strana_naznachenia int primary key,
+nazvanie varchar(50) not null,
+stoimost_visy real)
+create table marshrut
+(id_marshrut int primary key,
+id_strana_naznachenia int not null foreign key references strana_naznachenia (id_strana_naznachenia),
+tsena_za_odin_den real not null,
+stoimost_transportnih_uslug real)
+create table marshrut_poezdki
+(id_marshrut_poezdki int primary key,
+id_marshrut int not null foreign key references marshrut (id_marshrut),
+id_tsel_poezdki int not null foreign key references tsel_poezdki (id_tsel_poezdki),
+id_poezdki int not null foreign key references poezdki (id_poezdki),
+data_nachala_poezdki date not null,
+kolichestvo_dnei_poezdki int not null)
+alter table marshrut
+drop column stoimost_transportnih_uslug
+alter table marshrut
+add stoimost_transportnih_uslug real not null

@@ -1,0 +1,24 @@
+﻿<Window x:Class="Ds.ADDGrupp"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Ds"
+        mc:Ignorable="d"
+        Title="Добавление группы" Height="300" Width="500" Background="#000066">
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock VerticalAlignment="Center" Foreground="White" Margin="10" FontSize="18">Наименование группы: </TextBlock>
+                <TextBox x:Name="tbxNewGrup" Text="{Binding НаименованиеГрупппы}" Width="250" Height="30"></TextBox>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock VerticalAlignment="Center" Foreground="White" Margin="10" FontSize="18">Воспитатель: </TextBlock>
+                <ComboBox x:Name="cmbVospit" SelectedItem="{Binding Воспитатель}" Width="150" Height="30" IsEditable="True" IsReadOnly="True" DisplayMemberPath="ФИО" ></ComboBox> 
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="btnSave" Click="btnSave_Click" Width="200" Height="40" Style="{StaticResource RoundButtonTemplate}">Сохранить</Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

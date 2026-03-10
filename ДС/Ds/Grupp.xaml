@@ -1,0 +1,37 @@
+﻿<Window x:Class="Ds.Grupp"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Ds"
+        mc:Ignorable="d"
+        Title="Группа" Height="450" Width="850" Background="#000066">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.2*"></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="0.4*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock VerticalAlignment="Center" Foreground="White" Margin="10">Группа:</TextBlock>
+            <ComboBox x:Name="cmbGrup" Width="150" Height="30" SelectionChanged="cmbGrup_SelectionChanged"></ComboBox>
+            <TextBlock VerticalAlignment="Center" Foreground="White" Margin="10">Поиск по фамилии:</TextBlock>
+            <TextBox x:Name="tbxPoisk"  Width="250" Height="30" TextChanged="tbxPoisk_TextChanged"></TextBox>
+        </StackPanel>
+        
+            <DataGrid Grid.Row="1" x:Name="dtgGrupp" AutoGenerateColumns="False" ColumnWidth="*" IsReadOnly="False" SelectionMode="Single" FontSize="15" FontFamily="Calibri">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Группа" Binding="{Binding НаименованиеГрупппы}"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Воспитатель" Binding="{Binding Воспитатель.ФИО}"></DataGridTextColumn>
+                                        
+                </DataGrid.Columns>
+            </DataGrid>
+     
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <Button x:Name="btnAddGr" Click="btnAddGr_Click" Width="200" Height="40" Style="{StaticResource RoundButtonTemplate}">Добавить</Button>
+            <Button x:Name="btnDell" Click="btnDell_Click" Width="200" Height="40" Style="{StaticResource RoundButtonTemplate}">Удалить</Button>
+            <Button x:Name="btnPrint" Click="btnPrint_Click" Width="200" Height="40" Style="{StaticResource RoundButtonTemplate}">Печать</Button>
+            <Button x:Name="btnSave" Click="btnSave_Click" Width="200" Height="40" Style="{StaticResource RoundButtonTemplate}">Сохранить</Button>
+        </StackPanel>
+    </Grid>
+</Window>

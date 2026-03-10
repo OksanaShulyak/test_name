@@ -1,0 +1,46 @@
+﻿<Application x:Class="Ds.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Ds"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <Style TargetType="Control" x:Key="MainControl">
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="Background" Value="#3399FF"></Setter>
+            <Setter Property="Width" Value="200"></Setter>
+            <Setter Property="Margin" Value="5"></Setter>
+            <Setter Property="FontFamily" Value="Calibri"></Setter>
+        </Style>
+
+        
+
+        <Style x:Key="RoundButtonTemplate" TargetType="Button" >
+            <Setter Property="Background" Value="#3399FF"></Setter>
+            <Setter Property="Foreground" Value="#6600CC"></Setter>
+            <Setter Property="Width" Value="350"></Setter>
+            <Setter Property="Height" Value="50"></Setter>
+            <Setter Property="Margin" Value="5"></Setter>
+            <Setter Property="FontSize" Value="20"></Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="10" Background="{TemplateBinding Background}" BorderThickness="2" >
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"></ContentPresenter>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="RoundComboBox" TargetType="ComboBox">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Border CornerRadius="10"  BorderThickness="1" BorderBrush="#3399FF">
+
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Application.Resources>
+</Application>

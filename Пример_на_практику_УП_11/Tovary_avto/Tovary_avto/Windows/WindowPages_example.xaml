@@ -1,0 +1,24 @@
+﻿<Window x:Class="Tovary_avto.WindowPages_example"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Tovary_avto"
+        mc:Ignorable="d"
+        Title="{Binding ElementName=framPages1, Path=Content.Title}" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+
+            <RowDefinition Height="0.3*"></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition  Height="0.3*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.3*"></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition Width="0.2*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Button Grid.Row="0" Grid.ColumnSpan="3" x:Name="btnGo" Width="200" Height="50" Click="btnGo_Click">Go</Button>
+        <Frame Name="framPages1" Grid.Row="1" Grid.Column="1" Margin="5"  ContentRendered="framPages1_ContentRendered"></Frame>
+    </Grid>
+</Window>

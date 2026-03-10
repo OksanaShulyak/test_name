@@ -1,0 +1,53 @@
+[
+{
+	"col1": "Customer_ID",
+	"col2": "FistName",
+	"col3": "FamilyName",
+	"col4": "DateOfBirth",
+	"col5": "OrganisationName",
+	"col6": "Address",
+	"col7": "City",
+	"col8": "email",
+	"col9": "Phone",
+	"col10": "IDNumber",
+	"col11": "IDDocumentName"
+},
+{
+	"col1": "111",
+	"col2": "Александр",
+	"col3": "Порков",
+	"col4": "31-May-86",
+	"col5": "ООО \"\"Венчур капитал\"\"",
+	"col6": "Невский пр., дю43",
+	"col7": "Санкт-Петребург",
+	"col8": "c.bargue@kaarinacruises.fi",
+	"col9": "+7 (915) 142-67-10",
+	"col10": "PP6036589",
+	"col11": "Паспорт РФ"
+},
+{
+	"col1": "112",
+	"col2": "Евгения",
+	"col3": "Сатова",
+	"col4": "01-Aug-72",
+	"col5": "ООО \"\"Калипсо\"\"",
+	"col6": "Судостроителей, д. 3",
+	"col7": "Санкт-петербург",
+	"col8": "hanna.hentonen@doublehh.com",
+	"col9": "+7 925 145-18-83",
+	"col10": "PK5533478",
+	"col11": "паспорт РФ"
+},
+{
+	"col1": "113",
+	"col2": "Михаил",
+	"col3": "Буревой",
+	"col4": "03-May-60",
+	"col5": "",
+	"col6": "ул. Ленина, 15",
+	"col7": "Москва",
+	"col8": "bjorn.bengtson@amundsen.fi",
+	"col9": "+7 916 341-43-20",
+	"col10": "452639129",
+	"col11": "Загранпаспорт"
+}]

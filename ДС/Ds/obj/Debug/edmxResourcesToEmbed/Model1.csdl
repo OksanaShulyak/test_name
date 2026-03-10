@@ -1,0 +1,164 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="DSModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="Воспитатель">
+    <Key>
+      <PropertyRef Name="ИДВоспитетеля" />
+    </Key>
+    <Property Name="ИДВоспитетеля" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ФИО" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Телефон" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ИдКатегорииВос" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Категория" Relationship="Self.FK_Воспитатель_Категория" FromRole="Воспитатель" ToRole="Категория" />
+    <NavigationProperty Name="Группа" Relationship="Self.FK_Группа_Воспитатель" FromRole="Воспитатель" ToRole="Группа" />
+  </EntityType>
+  <EntityType Name="Группа">
+    <Key>
+      <PropertyRef Name="ИДГруппа" />
+    </Key>
+    <Property Name="ИДГруппа" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="НаименованиеГрупппы" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ИдВоспит" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Воспитатель" Relationship="Self.FK_Группа_Воспитатель" FromRole="Группа" ToRole="Воспитатель" />
+    <NavigationProperty Name="Ребенок" Relationship="Self.FK_Ребенок_Группа" FromRole="Группа" ToRole="Ребенок" />
+  </EntityType>
+  <EntityType Name="Категория">
+    <Key>
+      <PropertyRef Name="ИДКатегорииВос" />
+    </Key>
+    <Property Name="ИДКатегорииВос" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="НаименованиеКатВосп" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="Воспитатель" Relationship="Self.FK_Воспитатель_Категория" FromRole="Категория" ToRole="Воспитатель" />
+  </EntityType>
+  <EntityType Name="КатегорияРод">
+    <Key>
+      <PropertyRef Name="ИдКатегории" />
+    </Key>
+    <Property Name="ИдКатегории" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="НаименованиеКатегории" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="Родитель" Relationship="Self.FK_Родитель_КатегорияРод" FromRole="КатегорияРод" ToRole="Родитель" />
+  </EntityType>
+  <EntityType Name="Ребенок">
+    <Key>
+      <PropertyRef Name="ИДРебенка" />
+    </Key>
+    <Property Name="ИДРебенка" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ФИО" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ИДГруппы" Type="Int32" Nullable="false" />
+    <Property Name="ДатаРождения" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Адрес" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="Группа" Relationship="Self.FK_Ребенок_Группа" FromRole="Ребенок" ToRole="Группа" />
+    <NavigationProperty Name="Родитель" Relationship="Self.FK_Родитель_Ребенок" FromRole="Ребенок" ToRole="Родитель" />
+  </EntityType>
+  <EntityType Name="Родитель">
+    <Key>
+      <PropertyRef Name="ИДРодитель" />
+    </Key>
+    <Property Name="ИДРодитель" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ФИО" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Телефон" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="МетоРаботы" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="ИдКатегории" Type="Int32" Nullable="false" />
+    <Property Name="ИдРебенка" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="КатегорияРод" Relationship="Self.FK_Родитель_КатегорияРод" FromRole="Родитель" ToRole="КатегорияРод" />
+    <NavigationProperty Name="Ребенок" Relationship="Self.FK_Родитель_Ребенок" FromRole="Родитель" ToRole="Ребенок" />
+  </EntityType>
+  <Association Name="FK_Воспитатель_Категория">
+    <End Role="Категория" Type="Self.Категория" Multiplicity="1" />
+    <End Role="Воспитатель" Type="Self.Воспитатель" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Категория">
+        <PropertyRef Name="ИДКатегорииВос" />
+      </Principal>
+      <Dependent Role="Воспитатель">
+        <PropertyRef Name="ИдКатегорииВос" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Группа_Воспитатель">
+    <End Role="Воспитатель" Type="Self.Воспитатель" Multiplicity="1" />
+    <End Role="Группа" Type="Self.Группа" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Воспитатель">
+        <PropertyRef Name="ИДВоспитетеля" />
+      </Principal>
+      <Dependent Role="Группа">
+        <PropertyRef Name="ИдВоспит" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Ребенок_Группа">
+    <End Role="Группа" Type="Self.Группа" Multiplicity="1" />
+    <End Role="Ребенок" Type="Self.Ребенок" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Группа">
+        <PropertyRef Name="ИДГруппа" />
+      </Principal>
+      <Dependent Role="Ребенок">
+        <PropertyRef Name="ИДГруппы" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Родитель_КатегорияРод">
+    <End Role="КатегорияРод" Type="Self.КатегорияРод" Multiplicity="1" />
+    <End Role="Родитель" Type="Self.Родитель" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="КатегорияРод">
+        <PropertyRef Name="ИдКатегории" />
+      </Principal>
+      <Dependent Role="Родитель">
+        <PropertyRef Name="ИдКатегории" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Родитель_Ребенок">
+    <End Role="Ребенок" Type="Self.Ребенок" Multiplicity="1" />
+    <End Role="Родитель" Type="Self.Родитель" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Ребенок">
+        <PropertyRef Name="ИДРебенка" />
+      </Principal>
+      <Dependent Role="Родитель">
+        <PropertyRef Name="ИдРебенка" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="DSEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+    <EntitySet Name="Воспитатель" EntityType="Self.Воспитатель" />
+    <EntitySet Name="Группа" EntityType="Self.Группа" />
+    <EntitySet Name="Категория" EntityType="Self.Категория" />
+    <EntitySet Name="КатегорияРод" EntityType="Self.КатегорияРод" />
+    <EntitySet Name="Ребенок" EntityType="Self.Ребенок" />
+    <EntitySet Name="Родитель" EntityType="Self.Родитель" />
+    <AssociationSet Name="FK_Воспитатель_Категория" Association="Self.FK_Воспитатель_Категория">
+      <End Role="Категория" EntitySet="Категория" />
+      <End Role="Воспитатель" EntitySet="Воспитатель" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Группа_Воспитатель" Association="Self.FK_Группа_Воспитатель">
+      <End Role="Воспитатель" EntitySet="Воспитатель" />
+      <End Role="Группа" EntitySet="Группа" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Ребенок_Группа" Association="Self.FK_Ребенок_Группа">
+      <End Role="Группа" EntitySet="Группа" />
+      <End Role="Ребенок" EntitySet="Ребенок" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Родитель_КатегорияРод" Association="Self.FK_Родитель_КатегорияРод">
+      <End Role="КатегорияРод" EntitySet="КатегорияРод" />
+      <End Role="Родитель" EntitySet="Родитель" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Родитель_Ребенок" Association="Self.FK_Родитель_Ребенок">
+      <End Role="Ребенок" EntitySet="Ребенок" />
+      <End Role="Родитель" EntitySet="Родитель" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
